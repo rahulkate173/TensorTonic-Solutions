@@ -1,23 +1,18 @@
 import numpy as np
 
 
-def positional_encoding(
-    seq_len: int, d_model: int, base: float = 10000.0
-) -> np.ndarray:
-  """Returns a NumPy array of shape (seq_len, d_model) with sinusoidal positional encodings."""
-  positions = np.arange(seq_len, dtype=np.float64)[:, np.newaxis]  # (seq_len, 1)
-  num_freqs = (d_model + 1) // 2  # ceil(d_model / 2)
-  freq_indices = np.arange(num_freqs, dtype=np.float64)[np.newaxis, :]  # (1, num_freqs)
-
-  # Compute inverse frequencies in log space for numerical stability
-  inv_freq = np.exp(-(2.0 * freq_indices / d_model) * np.log(base))
-  angles = positions * inv_freq  # (seq_len, num_freqs)
-
+def positional_encoding(seq_len, d_model, base=10000.0):
   pe = np.zeros((seq_len, d_model), dtype=np.float64)
-  pe[:, 0::2] = np.sin(angles)
 
-  cos_cols = d_model // 2
-  if cos_cols > 0:
-    pe[:, 1::2] = np.cos(angles[:, :cos_cols])
+  for pos in range(seq_len):
+    for i in range(d_model):
+      # Use the same frequency divisor for each (even, odd) pair
+      div = base ** ((2 * (i // 2)) / d_model)
+      angle = pos / div
+
+      if i % 2 == 0:
+        pe[pos, i] = np.sin(angle)
+      else:
+        pe[pos, i] = np.cos(angle)
 
   return pe

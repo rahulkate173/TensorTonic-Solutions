@@ -22,6 +22,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Problem | Description |
 |---|---|
 | [Compute AUC (Area Under ROC)](https://www.tensortonic.com/problems/auc?utm_source=github&utm_medium=community&utm_campaign=solutions) | Calculate binary-classification ROC AUC from false-positive and true-positive rates using trapezoidal integration. |
+| [Create a Multiplication Value Node](https://www.tensortonic.com/problems/autograd-l02-value-multiplication-node?utm_source=github&utm_medium=community&utm_campaign=solutions) | Create a scalar multiplication node that stores its forward value, operation type, and ordered parent identifiers. |
 | [Average Pooling 2D](https://www.tensortonic.com/problems/average-pooling-2d?utm_source=github&utm_medium=community&utm_campaign=solutions) | Apply non-overlapping 2D average pooling to rectangular feature maps while discarding incomplete edge windows. |
 | [Advantage Computation](https://www.tensortonic.com/problems/compute-advantage?utm_source=github&utm_medium=community&utm_campaign=solutions) | Compute reinforcement-learning advantages by subtracting value estimates from observed returns at each timestep. |
 | [Implement Contrastive Loss (Siamese)](https://www.tensortonic.com/problems/contrastive-loss?utm_source=github&utm_medium=community&utm_campaign=solutions) | Implement Siamese-network contrastive loss using pair labels, embedding distances, and a separation margin. |
